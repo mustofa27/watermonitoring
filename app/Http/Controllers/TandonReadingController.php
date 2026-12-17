@@ -66,6 +66,14 @@ class TandonReadingController extends Controller
             ->with('success', 'Reading deleted successfully!');
     }
 
+    public function deleteAll(Tandon $tandon)
+    {
+        $deletedCount = $tandon->readings()->delete();
+
+        return redirect()->route('tandon-readings.index', $tandon)
+            ->with('success', "{$deletedCount} reading(s) deleted successfully!");
+    }
+
     public function bulkDestroy(Request $request, Tandon $tandon)
     {
         $validated = $request->validate([

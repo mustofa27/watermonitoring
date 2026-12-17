@@ -43,6 +43,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/tandons/{tandon}/readings', [TandonReadingController::class, 'index'])->name('tandon-readings.index');
     Route::get('/tandons/{tandon}/readings/create', [TandonReadingController::class, 'create'])->name('tandon-readings.create');
     Route::post('/tandons/{tandon}/readings', [TandonReadingController::class, 'store'])->name('tandon-readings.store');
+    Route::delete('/tandons/{tandon}/readings/delete-all', [TandonReadingController::class, 'deleteAll'])->name('tandon-readings.delete-all');
     Route::get('/tandons/{tandon}/readings/{reading}', [TandonReadingController::class, 'show'])->name('tandon-readings.show');
     Route::delete('/tandons/{tandon}/readings/{reading}', [TandonReadingController::class, 'destroy'])->name('tandon-readings.destroy');
     Route::post('/tandons/{tandon}/readings/bulk-delete', [TandonReadingController::class, 'bulkDestroy'])->name('tandon-readings.bulk-destroy');

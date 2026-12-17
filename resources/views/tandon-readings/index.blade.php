@@ -12,6 +12,14 @@
             <i class="fas fa-plus-circle"></i>
             Add Reading
         </a>
+        <form method="POST" action="{{ route('tandon-readings.delete-all', $tandon) }}" class="d-inline">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Delete all readings for this tank? This cannot be undone.')" @disabled($readings->total() === 0)>
+                <i class="fas fa-eraser"></i>
+                Delete All Readings
+            </button>
+        </form>
         <a href="{{ route('tandons.index') }}" class="btn wm-btn wm-btn--secondary">
             <i class="fas fa-arrow-left"></i>
             Back to Water Tanks
